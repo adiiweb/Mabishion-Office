@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,advance,revise,packet,validate,validatePacket,steps,promptFor} from './workflow.mjs';
+const start=()=>fresh('fake-1','Sample tracker');
+const through=(i)=>steps.slice(0,i).reduce((p,s)=>advance(p,s[0],s[2]+' evidence'),start());
+test('stage order blocks premature build and approval',()=>assert.throws(()=>advance(start(),'build','Build result'),/locked/));
+test('a founder stage has no model prompt',()=>assert.throws(()=>promptFor(through(1)),/founder/));
+test('manual AI handoff is provider neutral and draft only',()=>assert.match(promptFor(start()),/Draft only/));
+test('changing a plan invalidates downstream decisions and evidence',()=>assert.deepEqual(revise(through(8),'plan').events.map(e=>e.stage),['research','select']));
+test('draft packets require accepted QA flow and marketing stage',()=>assert.throws(()=>packet(through(7),'gumroad','A draft'),/marketing/));
+test('all channels use one portable draft-only contract',()=>{const d=packet(through(8),'linkedin','A draft');assert.equal(d.mode,'draft-only');assert.deepEqual(validatePacket(d),d)});
+test('custom platform requires a destination; publish payload rejected',()=>{assert.throws(()=>packet(through(8),'custom','A draft'));assert.throws(()=>validatePacket({...packet(through(8),'etsy','Draft'),mode:'publish'}));});
+test('import validator rejects out-of-order imported records',()=>assert.throws(()=>validate({...start(),events:[{stage:'accept',value:'fake',at:new Date().toISOString()}]})));
