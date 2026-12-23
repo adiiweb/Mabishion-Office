@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-23",
+  "policy": {
+    "upfront_budget_inr": 0,
+    "new_account": "Mabishion business identity",
+    "github_exception": "adiiweb",
+    "allow_paid_instant_tools": false,
+    "allow_auto_publish": false,
+    "allow_auto_spend": false,
+    "live_account_actions": "specific owner approval after identity, plan, scope and destination checks",
+    "credentials": "server-side only; never in repository or browser page",
+    "runtime": "The registry is configuration and evidence; it does not establish runtime connectivity."
+  },
+  "tools": [
+    {"name":"Supabase","roles":["office","backend","qa"],"status":"verified_business_backend","account":"Mabishion","implementation":"Correct business organization verified through Composio; Free database and office-api v1 ACTIVE, public signup and anonymous account creation disabled. Missing/invalid auth denied 401. Exact hosted origin, user login and persistence still pending.","price":"Free project; quotas apply","source":"https://supabase.com/pricing"},
+    {"name":"GitHub","roles":["builder","qa"],"status":"verified_private_repo","account":"adiiweb (owner-approved exception)","implementation":"Private Mabishion-Office repo; v3 ZIP, portable workflow, Supabase pilot source and migration saved. No public repo changes.","price":"Free private repo","source":"https://github.com/adiiweb/Mabishion-Office"},
+    {"name":"Cloudflare","roles":["office","hosting"],"status":"authorization_pending","account":"Mabishion","implementation":"Native connection is previous personal account; browser verification failed. Composio setup initiated, no hosting created; verify correct account before deployment.","price":"Free Pages frontend only; no public private-data content","source":"https://pages.cloudflare.com/"},
+    {"name":"Composio","roles":["office","research","marketing","builder"],"status":"verified_business_tools","implementation":"YouTube and Supabase business identities verified; use only named active business accounts. Managed-app allowance and paid Instant tools differ; never run paid tools.","price":"For You Free 10,000 tool calls/month; Platform Hobby separate 100,000; provider fees may apply","source":"https://composio.dev/pricing/for-you"},
+    {"name":"Firecrawl","roles":["research"],"status":"verified_public_read","implementation":"Official Gumroad pricing page retrieval returned HTTP 200. Public pages only; current included quota reported 1025 remaining against 1000 credited.","price":"1,000 credits monthly, no card; basic scrape","source":"https://www.firecrawl.dev/pricing"},
+    {"name":"AI Workflow Planner","roles":["planner"],"status":"tested_optional","implementation":"Returned marketing digest and status workflows, but no clear match for research/planning/build and QA. Advisory only; not a workflow engine.","price":"No separate paid subscription established; don't activate recurring paid usage."},
+    {"name":"YouTube via Composio","roles":["marketing"],"status":"verified_business_read","account":"@mabishion","implementation":"Owned channel query succeeded; no upload, posting or moderation. Native Windsor account points at different personal identity; use Composio instead.","price":"Included call/quota subject to account terms"},
+    {"name":"Instagram via Composio","roles":["marketing"],"status":"authorization_pending","implementation":"Connection initiated; requires business/creator account identity verification. No publish.","price":"Subject to provider and included calls"},
+    {"name":"Facebook via Composio","roles":["marketing"],"status":"authorization_pending","implementation":"Connection initiated; business page only. No ads/posts.","price":"Subject to provider and included calls"},
+    {"name":"Gumroad via Composio","roles":["marketing","sales"],"status":"authorization_pending","implementation":"Business connection initiated. Only inspect private listings after account verification; old Primary draft untouched.","price":"No monthly fee; transaction fees","source":"https://gumroad.com/pricing"},
+    {"name":"Metricool","roles":["marketing"],"status":"conditional","implementation":"Free MCP supports one brand; verify Mabishion account and scope; existing brand settings request failed. Draft/analytics only. No scheduling.","price":"1 brand, 20 posts/month, 30 days analytics; LinkedIn and X restrictions","source":"https://help.metricool.com/plans-add-ons-and-api-access-explained-xux1u"},
+    {"name":"Canva","roles":["design","marketing"],"status":"conditional","implementation":"Use free templates and assets only after business account verified. Avoid premium media, auto publishing and unverified licenses.","price":"Free editor, limited AI allowance","source":"https://www.canva.com/pricing/"},
+    {"name":"Lucid","roles":["planner","design"],"status":"optional","implementation":"Primary connector found; business identity not confirmed. Mermaid diagrams in the private repository are fallback.","price":"Free limited documents/shapes","source":"https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans"},
+    {"name":"ClickUp","roles":["office","planner"],"status":"skip_duplicate","implementation":"Connected to personal identity. Not needed while Office workflow stores task and approval history; optional Free Forever tracker only.","price":"Free Forever tasks; limited automations; AI trial access only","source":"https://clickup.com/pricing"},
+    {"name":"Company Knowledge","roles":["office","research"],"status":"not_installed_optional","implementation":"Not installed in this Dot. Use approved project files or private repository, no broad personal knowledge access."},
+    {"name":"Higgsfield","roles":["design","marketing"],"status":"skip_core","implementation":"Free plan balance 0 normal credits, 5 AI Influencer Builder free generations; trial pending, not sustainable for core workflow.","price":"Do not start trial or spend credits"},
+    {"name":"Windsor.ai YouTube","roles":["marketing"],"status":"skip_duplicate","implementation":"Connected read-only to personal account, not business; Composio verified Mabishion channel instead.","price":"Free 1 source/account and 30 days history without card","source":"https://windsor.ai/documentation/mcp/chatgpt-plugins/youtube/"},
+    {"name":"Payhip","roles":["sales"],"status":"manual_draft","implementation":"Potential second marketplace; verify India payout setup and approved account before live listing.","price":"Free Forever, 5% transaction fee plus payment fees","source":"https://payhip.com/pricing"},
+    {"name":"LinkedIn","roles":["marketing"],"status":"manual_draft","implementation":"Free Company Page; paid API/connector scopes unverified, use draft export.","price":"Free page","source":"https://www.linkedin.com/help/linkedin/answer/a543852"},
+    {"name":"X / Twitter","roles":["marketing"],"status":"manual_only","implementation":"Skip paid X API. Free browser draft can be reviewed manually; no publish.","price":"X API pay-per-use","source":"https://docs.x.com/x-api/getting-started/pricing"},
+    {"name":"Etsy","roles":["sales"],"status":"blocked_zero_upfront","implementation":"India setup fee and GSTIN requirements conflict with current zero-upfront constraint. No onboarding.","price":"USD 10 setup fee in India, plus listing fees","source":"https://help.etsy.com/hc/en-us/articles/6742925359255-How-to-Accept-Payments-as-a-Seller-in-India"},
+    {"name":"Firebase Hosting","roles":["hosting"],"status":"fallback_only","implementation":"Spark static hosting, not App Hosting. Alternative if Cloudflare fails, with owner-approved business identity and separate Auth API.","price":"Spark no payment method; static hosting quotas","source":"https://firebase.google.com/docs/projects/billing/firebase-pricing-plans"}
+  ]
+}
