@@ -1,0 +1,12 @@
+begin;
+create table public.office_events (owner uuid not null references auth.users(id), run text not null, seq integer not null check(seq>0), at timestamptz not null default now(), action text not null, snapshot jsonb not null, primary key(owner,run,seq));
+create table public.office_intake (owner uuid not null references auth.users(id), request_id text not null, payload jsonb not null, created timestamptz not null default now(), primary key(owner,request_id));
+create table public.office_artifacts (owner uuid not null references auth.users(id), run text not null, sha text not null check(sha ~ '^[a-f0-9]{64}$'), bytes bytea not null, primary key(owner,run,sha));
+create table public.office_agents (owner uuid not null references auth.users(id), agent_id text not null, version integer not null default 1 check(version>0), configuration jsonb not null, updated timestamptz not null default now(), primary key(owner,agent_id));
+alter table public.office_events enable row level security;
+alter table public.office_intake enable row level security;
+alter table public.office_artifacts enable row level security;
+alter table public.office_agents enable row level security;
+revoke all on public.office_events, public.office_intake, public.office_artifacts, public.office_agents from public, anon, authenticated;
+grant select, insert, update, delete on public.office_events, public.office_intake, public.office_artifacts, public.office_agents to service_role;
+commit;
